@@ -1,0 +1,82 @@
+🚀 MONGODB ATLAS SETUP - NEXT STEPS
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ .env FILE UPDATED WITH MONGODB ATLAS CONNECTION
+
+Current Connection String:
+mongodb+srv://astro-admin:YOUR_DB_PASSWORD_HERE@cluster0.o6pls4h.mongodb.net/asteroid-tracker?retryWrites=true&w=majority
+
+═══════════════════════════════════════════════════════════════════════════════
+
+⚠️ IMPORTANT: Replace YOUR_DB_PASSWORD_HERE with your actual MongoDB password!
+
+Steps:
+1. Open .env file (in asteroid-backend folder)
+2. Find this line:
+   MONGODB_URI=mongodb+srv://astro-admin:YOUR_DB_PASSWORD_HERE@cluster0.o6pls4h.mongodb.net/asteroid-tracker?retryWrites=true&w=majority
+
+3. Replace YOUR_DB_PASSWORD_HERE with your actual password (the one you created in MongoDB Atlas)
+
+Example (with made-up password):
+   MONGODB_URI=mongodb+srv://astro-admin:MySecurePass123@cluster0.o6pls4h.mongodb.net/asteroid-tracker?retryWrites=true&w=majority
+
+═══════════════════════════════════════════════════════════════════════════════
+
+CONFIGURATION STATUS
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ MONGODB_URI      - Set to MongoDB Atlas
+✅ JWT_SECRET       - hackathon-secret-key-asteroid-tracker-2026
+✅ NASA_API_KEY     - DEMO_KEY (working, 30 requests/hour)
+✅ PORT             - 5000
+✅ NODE_ENV         - development
+
+═══════════════════════════════════════════════════════════════════════════════
+
+READY TO START SERVER
+═══════════════════════════════════════════════════════════════════════════════
+
+After updating the password in .env, run:
+
+$ npm start
+
+Expected output:
+  Server running on port 5000
+  Environment: development
+  MongoDB connected successfully
+
+═══════════════════════════════════════════════════════════════════════════════
+
+TEST THE CONNECTION
+═══════════════════════════════════════════════════════════════════════════════
+
+Once server is running:
+
+$ curl http://localhost:5000/health
+
+Expected response:
+{"status":"Server is running"}
+
+═══════════════════════════════════════════════════════════════════════════════
+
+VERIFY MONGODB CONNECTION
+═══════════════════════════════════════════════════════════════════════════════
+
+Check server console output:
+- "MongoDB connected successfully" = Good! ✅
+- Connection error = Check password is correct
+
+═══════════════════════════════════════════════════════════════════════════════
+
+QUICK REFERENCE
+═══════════════════════════════════════════════════════════════════════════════
+
+File to edit:      .env
+Line to update:    MONGODB_URI=...
+Password source:   MongoDB Atlas (user "astro-admin")
+Database name:     asteroid-tracker
+Cluster:           cluster0.o6pls4h.mongodb.net
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Ready to demo! 🌟

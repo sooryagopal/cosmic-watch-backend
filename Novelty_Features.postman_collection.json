@@ -1,0 +1,503 @@
+{
+  "info": {
+    "name": "Cosmic Watch - Novelty Features",
+    "description": "API collection for all 4 novelty features",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. GAMIFIED LABELS",
+      "item": [
+        {
+          "name": "Get Asteroid Labels",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/gamification/asteroids/{{asteroidId}}/labels",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "gamification", "asteroids", "{{asteroidId}}", "labels"]
+            }
+          }
+        },
+        {
+          "name": "Get All Labels",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/gamification/labels",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "gamification", "labels"]
+            }
+          }
+        },
+        {
+          "name": "Get Asteroids by Label",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/gamification/labels/Speed Demon",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "gamification", "labels", "Speed Demon"]
+            }
+          }
+        },
+        {
+          "name": "Get Label Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/gamification/statistics",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "gamification", "statistics"]
+            }
+          }
+        },
+        {
+          "name": "Batch Regenerate Labels",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/gamification/batch-regenerate-labels",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "gamification", "batch-regenerate-labels"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. AI SUMMARIES",
+      "item": [
+        {
+          "name": "Get Asteroid Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/summaries/asteroids/{{asteroidId}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "summaries", "asteroids", "{{asteroidId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Summary (Force Refresh)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/summaries/asteroids/{{asteroidId}}?forceRefresh=true",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "summaries", "asteroids", "{{asteroidId}}"],
+              "query": [
+                {
+                  "key": "forceRefresh",
+                  "value": "true"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Batch Summaries",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"asteroidIds\": [\"{{asteroidId}}\"]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/summaries/batch",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "summaries", "batch"]
+            }
+          }
+        },
+        {
+          "name": "Get Summary Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/summaries/statistics",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "summaries", "statistics"]
+            }
+          }
+        },
+        {
+          "name": "Batch Generate Summaries",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/summaries/batch-generate",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "summaries", "batch-generate"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. CROWD WATCH VOTING",
+      "item": [
+        {
+          "name": "Add Upvote",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"asteroidId\": \"{{asteroidId}}\",\n  \"userId\": \"user_test_123\",\n  \"voteType\": \"UPVOTE\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/crowd-watch/vote",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "crowd-watch", "vote"]
+            }
+          }
+        },
+        {
+          "name": "Add Downvote",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"asteroidId\": \"{{asteroidId}}\",\n  \"userId\": \"user_test_123\",\n  \"voteType\": \"DOWNVOTE\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/crowd-watch/vote",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "crowd-watch", "vote"]
+            }
+          }
+        },
+        {
+          "name": "Get Vote Counts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/crowd-watch/asteroids/{{asteroidId}}/votes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "crowd-watch", "asteroids", "{{asteroidId}}", "votes"]
+            }
+          }
+        },
+        {
+          "name": "Get Trending Asteroids",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/crowd-watch/trending?limit=10&days=7",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "crowd-watch", "trending"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "days",
+                  "value": "7"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get User Vote History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/crowd-watch/user/votes?userId=user_test_123",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "crowd-watch", "user", "votes"],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "user_test_123"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Asteroid Vote Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/crowd-watch/asteroids/{{asteroidId}}/statistics",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "crowd-watch", "asteroids", "{{asteroidId}}", "statistics"]
+            }
+          }
+        },
+        {
+          "name": "Get Global Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/crowd-watch/statistics",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "crowd-watch", "statistics"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. WHAT-IF SIMULATIONS",
+      "item": [
+        {
+          "name": "Get Impact Scenario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/simulations/what-if/{{asteroidId}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "simulations", "what-if", "{{asteroidId}}"]
+            }
+          }
+        },
+        {
+          "name": "Calculate Impact Energy",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"diameterKm\": 1.5,\n  \"velocityKmS\": 20\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/simulations/energy-calculation",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "simulations", "energy-calculation"]
+            }
+          }
+        },
+        {
+          "name": "Calculate Crater Size",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"diameterKm\": 1.5\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/simulations/crater-size",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "simulations", "crater-size"]
+            }
+          }
+        },
+        {
+          "name": "Calculate Affected Area",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"diameterKm\": 1.5\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/simulations/affected-area",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "simulations", "affected-area"]
+            }
+          }
+        },
+        {
+          "name": "Get Impact Probability",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/simulations/asteroids/{{asteroidId}}/impact-probability",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "simulations", "asteroids", "{{asteroidId}}", "impact-probability"]
+            }
+          }
+        },
+        {
+          "name": "Get Regional Effects",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"diameterKm\": 1.5\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/simulations/regional-effects",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "simulations", "regional-effects"]
+            }
+          }
+        },
+        {
+          "name": "Get Global Effects",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"diameterKm\": 1.5\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/simulations/global-effects",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "simulations", "global-effects"]
+            }
+          }
+        },
+        {
+          "name": "Get Historical Comparisons",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/simulations/asteroids/{{asteroidId}}/historical-comparisons",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "simulations", "asteroids", "{{asteroidId}}", "historical-comparisons"]
+            }
+          }
+        },
+        {
+          "name": "Compare Scenarios",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"asteroidDiameters\": [0.1, 1, 10, 100]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/simulations/compare",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "simulations", "compare"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "asteroidId",
+      "value": "REPLACE_WITH_ACTUAL_ASTEROID_ID",
+      "type": "string"
+    }
+  ]
+}
